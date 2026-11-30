@@ -1,7 +1,8 @@
 package bank;
+import bank.exceptions.TransactionAttributeException;
 
 /**
- * Repräsentiert eine eingehende Überweisung (Empfang).
+ * Repräsentiert eine eingehende Überweisung 
  * Der Betrag wird dem Konto gutgeschrieben.
  */
 public class IncomingTransfer extends Transfer {
@@ -13,7 +14,7 @@ public class IncomingTransfer extends Transfer {
      * @param amount      der Betrag (muss positiv sein)
      * @param description die Beschreibung
      */
-    public IncomingTransfer(String date, double amount, String description) {
+    public IncomingTransfer(String date, double amount, String description) throws TransactionAttributeException {
         super(date, amount, description);
     }
 
@@ -26,7 +27,7 @@ public class IncomingTransfer extends Transfer {
      * @param sender      der Sender
      * @param recipient   der Empfänger
      */
-    public IncomingTransfer(String date, double amount, String description, String sender, String recipient) {
+    public IncomingTransfer(String date, double amount, String description, String sender, String recipient) throws TransactionAttributeException {
         super(date, amount, description, sender, recipient);
     }
 
@@ -35,7 +36,7 @@ public class IncomingTransfer extends Transfer {
      *
      * @param other die zu kopierende eingehende Überweisung
      */
-    public IncomingTransfer(IncomingTransfer other) {
+    public IncomingTransfer(IncomingTransfer other) throws TransactionAttributeException {
         super(other);
     }
 

@@ -1,5 +1,6 @@
 // Basisklasse für alle Transaktionen (Ein-/Auszahlungen und Überweisungen)
 package bank;
+import bank.exceptions.TransactionAttributeException;
 
 import java.util.Objects;
 
@@ -24,7 +25,7 @@ public abstract class  Transaction implements CalculateBill {
      *
      * @param other das zu kopierende Transaction-Objekt
      */
-   public Transaction(Transaction other) {
+   public Transaction(Transaction other) throws TransactionAttributeException {
     if (other != null) {
         setDate(other.date);
         setAmount(other.amount);        
@@ -39,7 +40,7 @@ public abstract class  Transaction implements CalculateBill {
      * @param amount      der Geldbetrag der Transaktion
      * @param description die Beschreibung oder der Verwendungszweck
      */
-    public Transaction(String date,  double amount,String description) {
+    public Transaction(String date,  double amount,String description) throws TransactionAttributeException {
         setDate(date);
         setAmount(amount);
         setDescription(description);
@@ -95,7 +96,7 @@ public abstract class  Transaction implements CalculateBill {
      * @param amount der einzustellende Geldbetrag
      */
 
-    public void setAmount(double amount) {
+    public void setAmount(double amount) throws TransactionAttributeException {
         this.amount = amount;
     }
 

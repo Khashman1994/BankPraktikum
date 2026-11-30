@@ -1,7 +1,7 @@
 package bank;
-
+import bank.exceptions.TransactionAttributeException;
 /**
- * Repräsentiert eine ausgehende Überweisung (Sendung).
+ * Repräsentiert eine ausgehende Überweisung.
  * Der Betrag wird vom Konto abgezogen.
  */
 public class OutgoingTransfer extends Transfer {
@@ -10,10 +10,10 @@ public class OutgoingTransfer extends Transfer {
      * Konstruktor mit den Basisattributen.
      *
      * @param date        das Datum der Überweisung
-     * @param amount      der Betrag (muss positiv sein)
+     * @param amount      der Betrag muss positiv sein
      * @param description die Beschreibung
      */
-    public OutgoingTransfer(String date, double amount, String description) {
+    public OutgoingTransfer(String date, double amount, String description) throws TransactionAttributeException {
         super(date, amount, description);
     }
 
@@ -21,12 +21,12 @@ public class OutgoingTransfer extends Transfer {
      * Konstruktor mit allen Attributen.
      *
      * @param date        das Datum der Überweisung
-     * @param amount      der Betrag (muss positiv sein)
+     * @param amount      der Betrag muss positiv sein
      * @param description die Beschreibung
      * @param sender      der Sender
      * @param recipient   der Empfänger
      */
-    public OutgoingTransfer(String date, double amount, String description, String sender, String recipient) {
+    public OutgoingTransfer(String date, double amount, String description, String sender, String recipient) throws TransactionAttributeException {
         super(date, amount, description, sender, recipient);
     }
 
@@ -35,7 +35,7 @@ public class OutgoingTransfer extends Transfer {
      *
      * @param other die zu kopierende ausgehende Überweisung
      */
-    public OutgoingTransfer(OutgoingTransfer other) {
+    public OutgoingTransfer(OutgoingTransfer other) throws TransactionAttributeException {
         super(other);
     }
 

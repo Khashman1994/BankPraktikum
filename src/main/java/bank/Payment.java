@@ -1,5 +1,9 @@
 // Repräsentiert Ein- und Auszahlungen inklusive Zinsangaben
 package bank;
+
+import bank.exceptions.TransactionAttributeException;
+
+
 public class Payment extends Transaction  {
    
 
@@ -13,14 +17,15 @@ public class Payment extends Transaction  {
      *
      * @param incomingInterest der einzustellende Zinssatz als Dezimalzahl
      */
-    public void setIncomingInterest(double incomingInterest) {
+    public void setIncomingInterest(double incomingInterest) throws TransactionAttributeException {
          if (incomingInterest >= 0.0 && incomingInterest <= 1.0) {
         this.incomingInterest = incomingInterest;
        
         } else {
-        System.out.println("Fehler: Zinsen müssen zwischen 0 und 1 liegen!");
+        throw new TransactionAttributeException("Incoming interest must be between 0 and 1.");
     }
     }
+    
 
     
    
@@ -31,14 +36,15 @@ public class Payment extends Transaction  {
      * @param outgoingInterest der einzustellende Zinssatz als Dezimalzahl
      */
 
-    public void setOutgoingInterest(double outgoingInterest) {
+    public void setOutgoingInterest(double outgoingInterest) throws TransactionAttributeException {
     if (outgoingInterest >= 0.0 && outgoingInterest <= 1.0) {
         this.outgoingInterest = outgoingInterest;
         
     } else {
-        System.out.println("Fehler: Zinsen müssen zwischen 0 und 1 liegen!");
+        throw new TransactionAttributeException("Outgoing interest must be between 0 and 1.");
     }
 }
+
     /**
      * Gibt den Zinssatz für Einzahlungen zurück.
      *
@@ -66,7 +72,7 @@ public class Payment extends Transaction  {
      * @param amount      der Betrag positiv für Einzahlung, negativ für Auszahlung
      * @param description die Beschreibung der Zahlung
      */
-    public Payment(String date,  double amount,String description) {
+    public Payment(String date,  double amount,String description) throws TransactionAttributeException {
         super(date,  amount, description);
        
     }
@@ -83,7 +89,7 @@ public class Payment extends Transaction  {
     // 
 
 
-    public Payment(String date,  double amount,String description, double incomingInterest, double outgoingInterest) {
+    public Payment(String date,  double amount,String description, double incomingInterest, double outgoingInterest) throws TransactionAttributeException {
         this(date, amount, description);
        setIncomingInterest(incomingInterest);
        setOutgoingInterest(outgoingInterest);
@@ -94,7 +100,7 @@ public class Payment extends Transaction  {
      *
      * @param other das zu kopierende Payment-Objekt
      */
-    public Payment(Payment other) {
+    public Payment(Payment other) throws TransactionAttributeException {
     super(other); // Kopiert date, amount, description
     if (other != null) {
         setIncomingInterest(other.incomingInterest);
@@ -134,7 +140,7 @@ public class Payment extends Transaction  {
      * @return {@code true}, wenn alle Attribute übereinstimmen, sonst {@code false}
      */
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(Object obj) {             
         if (!super.equals(obj)) return false;
         Payment other = (Payment) obj;
         return Double.compare(other.incomingInterest, incomingInterest) == 0 &&
